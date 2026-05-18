@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Our Love Story 💕</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <div class="title-logo">
+                <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onclick="openCoupleProfile()"
+                    style="cursor: pointer;">
+                <h2>✨ Our Love Story F❤️J ✨</h2>
+            </div>
+            <button class="love-letter-btn" id="loveLetterBtn" onclick="openLoveLetter()">💌</button>
+        </div>
+
+        <div class="content">
+            <div id="timelinePage" class="page active-page">
+                <h3 class="section-title">Perjalanan Cinta Kita</h3>
+                <div id="timelineContainer"></div>
+            </div>
+
+            <div id="galleryPage" class="page">
+                <h3 class="section-title">Galeri Kenangan 📸</h3>
+                <div class="gallery-grid" id="galleryContainer"></div>
+            </div>
+
+            <div id="counterPage" class="page">
+                <h3 class="section-title">Love Counter F❤️J</h3>
+                <div class="counter-card">
+                    <div class="counter-mascot">
+                        <img src="assets/images/photo27.png" alt="Fazril & Jihanr"
+                            class="profile-avatar-img">
+                        <div class="cat-heart">💞</div>
+                    </div>
+                    <p>Kita telah bersama selama</p>
+                    <div class="counter-days" id="loveDays">0 Hari</div>
+                    <div class="counter-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="loveHours">0</div>
+                            <div class="stat-label">Jam</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="loveMinutes">0</div>
+                            <div class="stat-label">Menit</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="loveSeconds">0</div>
+                            <div class="stat-label">Detik</div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="background: linear-gradient(135deg, #fef3c7, #fce7f3); border-radius: 16px; padding: 16px; text-align: center;">
+                    <p>💝 Setiap detik bersamamu adalah hadiah terindah 💝</p>
+                </div>
+            </div>
+
+            <div id="musicPage" class="page">
+                <h3 class="section-title">Lagu Spesial Kita 🎵</h3>
+                <div class="music-card">
+                    <div class="album-art" id="albumArt">🎵</div>
+                    <div class="track-title" id="trackTitle">Perfect</div>
+                    <div class="track-artist" id="trackArtist">Ed Sheeran</div>
+                    <div class="music-controls">
+                        <button onclick="prevTrack()"><i class="fas fa-backward"></i></button>
+                        <button onclick="togglePlay()" id="playBtn"><i class="fas fa-play"></i></button>
+                        <button onclick="nextTrack()"><i class="fas fa-forward"></i></button>
+                    </div>
+                    <div class="playlist" id="playlistContainer"></div>
+                </div>
+            </div>
+
+            <div id="datePage" class="page">
+                <h3 class="section-title">Rencana Kencan 🎯</h3>
+                <div
+                    style="background: linear-gradient(135deg, #f3e8ff, #fce7f3); border-radius: 16px; padding: 12px; text-align: center; margin-bottom: 20px;">
+                    <p>✨ Yuk rencanain kencan seru kita selanjutnya! ✨</p>
+                    <button class="reset-btn" id="resetPlanBtn" onclick="resetPlans()">🔄 Reset Semua Rencana</button>
+                </div>
+                <div id="dateContainer"></div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-items">
+                <button class="nav-item active" data-page="timeline">
+                    <span>📅</span>
+                    <span>Timeline</span>
+                </button>
+                <button class="nav-item" data-page="gallery">
+                    <span>📸</span>
+                    <span>Gallery</span>
+                </button>
+                <button class="nav-item" data-page="counter">
+                    <span>❤️</span>
+                    <span>Love Counter</span>
+                </button>
+                <button class="nav-item" data-page="music">
+                    <span>🎵</span>
+                    <span>Music</span>
+                </button>
+                <button class="nav-item" data-page="date">
+                    <span>🎯</span>
+                    <span>Date Plan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VALIDASI NAMA -->
+    <div id="nameAuthModal" class="name-modal">
+        <div class="name-modal-content">
+            <div class="name-modal-icon">💖</div>
+            <h3>Masukkan Nama Kamu</h3>
+            <p>Hanya <strong>someone</strong> yang bisa merencanakan kencan dan membaca surat cinta.<br>Yang lain bisa
+                lihat-lihat dulu ya ✨</p>
+            <input type="text" id="visitorName" placeholder="Tulis namamu di sini..." autocomplete="off">
+            <button id="submitNameBtn">Lanjutkan</button>
+            <small>Nama akan disimpan di perangkat ini.</small>
+        </div>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img id="modalImage" src="" alt="">
+            <p id="modalCaption" style="color: white; margin-top: 12px; text-align: center;"></p>
+        </div>
+    </div>
+
+    <div id="coupleProfileModal" class="profile-modal">
+        <div class="profile-card">
+            <button class="profile-close" onclick="closeCoupleProfile()">&times;</button>
+            <div class="profile-header">
+                <img src="assets/images/98b4d0ba-e563-4c65-8f20-3ad7cdd777ab.png" alt="Fazril & Jihanr"
+                    class="profile-avatar-img">
+                <div class="profile-names">
+                    <div class="profile-name">Fazril & Jihan</div>
+                    <div class="profile-subtitle">💕 cinta & rumah pulang 💕</div>
+                </div>
+            </div>
+            <div class="profile-divider"></div>
+            <div class="profile-info-form">
+                <div class="info-row">
+                    <div class="info-label-box">📅</div>
+                    <div class="info-label-text">Bersama Sejak</div>
+                    <div class="info-value-text">19 mei 2024</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label-box">👩‍❤️‍👨</div>
+                    <div class="info-label-text">Status</div>
+                    <div class="info-value-text">Selamanya Berdua</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label-box">❤️</div>
+                    <div class="info-label-text">Cinta Ku Untuk Mu</div>
+                    <div class="info-value-text">∞ (Infinity)</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label-box">🎵</div>
+                    <div class="info-label-text">Lagu Favorit</div>
+                    <div class="info-value-text">To The Bone</div>
+                </div>
+            </div>
+            <div class="profile-footer">
+                <p>💬 "Cinta bukan soal mencari orang yang sempurna, tapi menemukan orang yang membuat dirimu ingin
+                    menjadi versi terbaik."</p>
+                <button onclick="logout()"
+                    style="margin-top: 15px; padding: 10px 16px; background: white; color: #ec4899; border: 2px solid #ec4899; border-radius: 20px; cursor: pointer; font-family: inherit; font-weight: bold; width: 100%; transition: all 0.3s; font-size: 14px;">🔄
+                    Ganti Identitas / Nama</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loveLetterModal" class="letter-modal">
+        <div class="letter-content">
+            <button onclick="closeLoveLetter()"
+                style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 20px; cursor: pointer;">&times;</button>
+            <h3 style="color: #ec4899; text-align: center; margin-bottom: 20px;">💌 2 Tahun Bersamamu 💌</h3>
+            <div style="line-height: 1.8; color: #333;">
+                <p style="font-weight: bold; text-align: center;">Untuk cintaku tersayanggg bangettt 💕</p>
+                <p style="margin-top: 16px;">Sayangggg… hari ini tepat 2 tahun kita bersama 😭💗 Dua tahun penuh dengan
+                    senyum, tawa, pelukan, dan cinta yang makin hari makin dalem aja. Aku masih inget banget pertama
+                    kali kita jadian, rasanya kayak baru kemarin, tapi perasaanku ke kamu sekarang udah jauh lebih besar
+                    daripada hari pertama ituuu 🥺💖</p>
+                <p style="margin-top: 16px;">Terima kasih udah bertahan sama aku selama 2 tahun ini sayang. Makasih buat
+                    setiap pagi yang kamu sapa, setiap malam yang kamu temenin, setiap pelukan kedinginan, dan setiap
+                    "aku sayang kamu" yang gak pernah bosan aku dengerin 😘💕 Kamu tuh orang paling sabar, paling manis,
+                    paling pengertian yang pernah aku kenal.</p>
+                <p style="margin-top: 16px;">Kamu bukan cuma pacarku, sayanggg. Kamu udah kayak rumah, sahabat terbaik,
+                    tempat curhat, pelabuhan pulang, dan alasan kenapa aku selalu mau berusaha lebih baik lagi setiap
+                    hari 🏡💗</p>
+                <p style="margin-top: 16px; text-align: center; font-weight: bold; font-size: 18px; color: #ec4899;">
+                    🚨 SELAMAT ULANG TAHUN KE-2 BUAT KITA, SAYANGGG 🚨<br>
+                    🎉 AKU SAYANGGG BANGETTT SAMA KAMU, LEBIH DARI KATA-KATA BISA NGUNGKAPIN 💗💗💗<br>
+                    I LOVE YOU MORE THAN ANYTHING, SEKARANG, NANTI, DAN SELAMANYA 🤍✨<br>
+                    2 TAHUN BUKAN AKHIR, TAPI AWAL DARI SELAMANYA BERSAMAMU 💍💖
+                </p>
+                <p style="margin-top: 24px; text-align: right; font-style: italic;">Dari pasangan yang makin sayang
+                    setiap harinya,<br><strong>💖 your landak (Muhamad Fazril) – yang gak akan pernah berhenti nyayangin
+                        kamuuu </strong></p>
+                <p style="text-align: center; margin-top: 16px; color: #ec4899;">Happy 2nd Anniversary, my home, my
+                    love, my everything 👩‍❤️‍👨🎂💕</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="confirm-modal">
+        <div class="confirm-card">
+            <div class="confirm-icon">💞</div>
+            <h3>Yakin Mau Rencanakan Kencan Ini?</h3>
+            <p id="confirmMessage">Kamu akan menyimpan kencan ini sebagai rencana spesial.</p>
+            <div class="confirm-actions">
+                <button class="confirm-btn cancel" onclick="handleConfirm(false)">Tidak</button>
+                <button class="confirm-btn confirm" onclick="handleConfirm(true)">Yakin</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" src=""></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
